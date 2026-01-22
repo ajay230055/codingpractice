@@ -1,0 +1,22 @@
+
+import java.util.*;
+public class Solution {
+
+	public static int largestNumber(int[] arr, int n) {
+	HashSet<Integer> set = new HashSet<>();
+	for(int i: arr)
+	{
+		set.add(i);
+	}
+	int res=-1;
+	for(int num : set)
+	{
+		if(num>0 && set.contains(-num))
+		{
+			res=Math.max(res,num);
+		}
+	}
+	return res;
+	}
+
+}
